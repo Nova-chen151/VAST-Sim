@@ -8,7 +8,7 @@
   <img src="./assets/logo/vast_sim_logo.svg" alt="VAST-Sim" width="72%">
 </picture>
 
-### *From Realistic to Adversarial: Diverse Traffic Scenario Generation for End-to-End Autonomous Driving Testing*
+### *从真实到对抗：面向端到端自动驾驶测试的多样化交通场景生成*
 
 [![论文](https://img.shields.io/badge/Paper-Coming_Soon-A42C25?style=for-the-badge&logo=arxiv&logoColor=white)](#)
 [![项目主页](https://img.shields.io/badge/Project_Page-Coming_Soon-5F259F?style=for-the-badge&logo=homepage&logoColor=white)](#)
