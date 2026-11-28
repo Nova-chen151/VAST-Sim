@@ -12,7 +12,7 @@
 
 [![Paper](https://img.shields.io/badge/Paper-Coming_Soon-A42C25?style=for-the-badge&logo=arxiv&logoColor=white)](#)
 [![Project Page](https://img.shields.io/badge/Project_Page-Coming_Soon-5F259F?style=for-the-badge&logo=homepage&logoColor=white)](#)
-[![Checkpoints](https://img.shields.io/badge/Checkpoints-Coming_Soon-ffc107?style=for-the-badge&logo=huggingface&logoColor=white)](./checkpoints/README.md)
+[![Checkpoints](https://img.shields.io/badge/Checkpoints-Guide-ffc107?style=for-the-badge&logo=huggingface&logoColor=white)](./checkpoints/README.md)
 [![License](https://img.shields.io/badge/LICENSE-Apache--2.0-019B8F?style=for-the-badge&logo=apache&logoColor=white)](./LICENSE)
 
 

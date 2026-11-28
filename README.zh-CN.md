@@ -12,7 +12,7 @@
 
 [![论文](https://img.shields.io/badge/Paper-Coming_Soon-A42C25?style=for-the-badge&logo=arxiv&logoColor=white)](#)
 [![项目主页](https://img.shields.io/badge/Project_Page-Coming_Soon-5F259F?style=for-the-badge&logo=homepage&logoColor=white)](#)
-[![权重指南](https://img.shields.io/badge/Checkpoints-Coming_Soon-ffc107?style=for-the-badge&logo=huggingface&logoColor=white)](./checkpoints/README.zh-CN.md)
+[![权重指南](https://img.shields.io/badge/Checkpoints-Guide-ffc107?style=for-the-badge&logo=huggingface&logoColor=white)](./checkpoints/README.zh-CN.md)
 [![Apache-2.0 许可证](https://img.shields.io/badge/LICENSE-Apache--2.0-019B8F?style=for-the-badge&logo=apache&logoColor=white)](./LICENSE)
 
 
