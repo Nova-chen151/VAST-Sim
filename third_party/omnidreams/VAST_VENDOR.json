@@ -1,0 +1,7 @@
+{
+  "source_kind": "supplied OmniDreams pipeline overlay and pinned offline runtime",
+  "overlay_sha256": "403a80e656b33f4597d0ad5c1a20ae9034d8e5894a771990621fa95118b355aa",
+  "license": "Apache-2.0 per supplied provenance; original notices retained",
+  "pipeline": "single-view distilled, native 30 FPS",
+  "weights": "checkpoints/renderers/omnidreams"
+}

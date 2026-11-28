@@ -1,0 +1,20 @@
+{
+  "control_timestep_us": 100000,
+  "render_start_us": 18342074498,
+  "observation_start_us": 18345074498,
+  "observation_end_us": 18361874498,
+  "n_sim_steps": 198,
+  "duration_us": 19800000,
+  "seed": 20260913,
+  "backend": "nurec",
+  "model_id": "qwen_drive_rl",
+  "ego": "qwen-drive-rl",
+  "sha256": {
+    "generated-user-config-0.yaml": "6c69dc1425bb9c630bbae2dd3683f9aecddb53ccf8a1df6891c717d6154f5e2e",
+    "driver-config.yaml": "441b2de4438b6188b9ea45377d9e8080f2fa42e2ce810586a457ebf921d41f64",
+    "controller-config.yaml": "75d16ea2c91c90912f7e4db22af4c51e921a2142058ea7a4a796314b31c6140a",
+    "eval-config.yaml": "e0adff6ec387401a41f21d3a52986e82d337a85cfcaa7086b78e95dcb94b6a82",
+    "external-service.yaml": "97b7c5cfbb0c6acdd8862041bcb839c62dc4699dec9942cda0f7eeaa22d421a6"
+  },
+  "configuration_campaign": "adversarial_nine_gt80_20261102"
+}

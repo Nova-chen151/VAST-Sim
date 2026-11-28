@@ -1,0 +1,4 @@
+Metadata-Version: 2.1
+Name: vast-transfuser-registration
+Version: 0.1
+Summary: Entry-point registration for the unchanged source-bundled Alpasim TransFuser adapter

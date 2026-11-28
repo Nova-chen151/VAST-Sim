@@ -1,0 +1,19 @@
+# Validated with CPython 3.11, Linux x86_64, torch 2.4.1 + CUDA 12.1.
+# Native torch/PyG/Mamba wheels are installed by scripts/install_environment.sh.
+numpy==1.23.5
+pandas==2.2.2
+scipy==1.15.3
+lightning==2.4.0
+pytorch-lightning==2.5.5
+torchmetrics==1.4.1
+hydra-core==1.3.2
+omegaconf==2.3.0
+tensorflow-cpu==2.12.0
+protobuf==4.25.8
+scikit-learn==1.5.1
+rich==13.8.0
+tqdm==4.67.1
+PyYAML==6.0.3
+einops==0.8.2
+transformers==4.57.3
+torch-geometric==2.6.1

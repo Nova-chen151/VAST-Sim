@@ -1,0 +1,19 @@
+{
+  "control_timestep_us": 266664,
+  "render_start_us": 18342074498,
+  "observation_start_us": 18345174467,
+  "observation_end_us": 18361707635,
+  "n_sim_steps": 73,
+  "duration_us": 19633137,
+  "seed": 20260913,
+  "backend": "omnidreams",
+  "model_id": "alpamayo_r1",
+  "ego": "alpamayo-r1",
+  "sha256": {
+    "generated-user-config-0.yaml": "063efb03c8cddb4dd6acd8778d9065fdf69cca139e33b6c3e00135823683e51b",
+    "driver-config.yaml": "3d8e84b5e6a8ddea1f52f6fabe18e071289e02f3da78d50ec08267eafe6ad38f",
+    "controller-config.yaml": "c0a2b260700d5640e8743cc69635c6a76d1abdacf03e5569aaf2a33b7da1e8fb",
+    "eval-config.yaml": "26a1031e1ea34a37a414356158e09cc441bcebc90a55deb7d04ca49ee0b930ba"
+  },
+  "configuration_campaign": "adversarial_omnidreams_20261103"
+}

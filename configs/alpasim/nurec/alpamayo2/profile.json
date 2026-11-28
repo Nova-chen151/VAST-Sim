@@ -1,0 +1,19 @@
+{
+  "control_timestep_us": 100000,
+  "render_start_us": 18342074498,
+  "observation_start_us": 18345074498,
+  "observation_end_us": 18361874498,
+  "n_sim_steps": 198,
+  "duration_us": 19800000,
+  "seed": 20260913,
+  "backend": "nurec",
+  "model_id": "alpamayo2",
+  "ego": "alpamayo2",
+  "sha256": {
+    "generated-user-config-0.yaml": "4962162d025435abf3cf18ae760da0c3d1625532121e2a92e490a21461985df4",
+    "driver-config.yaml": "e1e9de3375fa49c4eeab93fda5e5e9ae8d2fa911773c1c8a76f8b69578a1d4bb",
+    "controller-config.yaml": "c0a2b260700d5640e8743cc69635c6a76d1abdacf03e5569aaf2a33b7da1e8fb",
+    "eval-config.yaml": "e0adff6ec387401a41f21d3a52986e82d337a85cfcaa7086b78e95dcb94b6a82"
+  },
+  "configuration_campaign": "adversarial_nine_gt80_20261102"
+}

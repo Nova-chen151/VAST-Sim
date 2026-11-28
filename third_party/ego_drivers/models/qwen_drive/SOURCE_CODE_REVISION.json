@@ -1,0 +1,175 @@
+{
+  "repo": "https://github.com/QwenLM/Qwen-Drive-1.0",
+  "commit": "28091c1532e869bc7aee91fc0aef6b3e6fd0b2e0",
+  "method": "GitHub Git blob API; SHA1 verified",
+  "files": [
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67c68f745a952d08715802995706db9ded3e2239",
+      "size": 11360,
+      "url": "https://api.github.com/repos/QwenLM/Qwen-Drive-1.0/git/blobs/67c68f745a952d08715802995706db9ded3e2239"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d0f109d44307bd5c9dd4db227f52b61bcdeaf86",
+      "size": 11318,
+      "url": "https://api.github.com/repos/QwenLM/Qwen-Drive-1.0/git/blobs/8d0f109d44307bd5c9dd4db227f52b61bcdeaf86"
+    },
+    {
+      "path": "data/demo/planning_scenes.jsonl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ae9e5d0e158c5227b1e21ae0dd6c883284b1267",
+      "size": 94565,
+      "url": "https://api.github.com/repos/QwenLM/Qwen-Drive-1.0/git/blobs/2ae9e5d0e158c5227b1e21ae0dd6c883284b1267"
+    },
+    {
+      "path": "docs/cookbook.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f50db6868d02cd512a877ab6fff6239c674e6557",
+      "size": 7831,
+      "url": "https://api.github.com/repos/QwenLM/Qwen-Drive-1.0/git/blobs/f50db6868d02cd512a877ab6fff6239c674e6557"
+    },
+    {
+      "path": "docs/data.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d4f080ccf0a860724186aca6a15d2cc6e57e1f3",
+      "size": 10065,
+      "url": "https://api.github.com/repos/QwenLM/Qwen-Drive-1.0/git/blobs/5d4f080ccf0a860724186aca6a15d2cc6e57e1f3"
+    },
+    {
+      "path": "docs/evaluation.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "674f8430aaa35882a11277c7e91b377458094ae2",
+      "size": 7640,
+      "url": "https://api.github.com/repos/QwenLM/Qwen-Drive-1.0/git/blobs/674f8430aaa35882a11277c7e91b377458094ae2"
+    },
+    {
+      "path": "docs/model.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8b740396e1966014b8b6831c73e60d7300773f6",
+      "size": 6345,
+      "url": "https://api.github.com/repos/QwenLM/Qwen-Drive-1.0/git/blobs/c8b740396e1966014b8b6831c73e60d7300773f6"
+    },
+    {
+      "path": "docs/perception.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f4072a9988ae2554d6453df64abfde8455d397d",
+      "size": 5390,
+      "url": "https://api.github.com/repos/QwenLM/Qwen-Drive-1.0/git/blobs/4f4072a9988ae2554d6453df64abfde8455d397d"
+    },
+    {
+      "path": "pyproject.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac3a60fa42b859194fd423b811861c7aa44ec58f",
+      "size": 824,
+      "url": "https://api.github.com/repos/QwenLM/Qwen-Drive-1.0/git/blobs/ac3a60fa42b859194fd423b811861c7aa44ec58f"
+    },
+    {
+      "path": "requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5947b0904bde56b5dc77f27c97e4290d0bef3dc",
+      "size": 459,
+      "url": "https://api.github.com/repos/QwenLM/Qwen-Drive-1.0/git/blobs/d5947b0904bde56b5dc77f27c97e4290d0bef3dc"
+    },
+    {
+      "path": "scripts/demo.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc1598dafaedceb031f051aad87442c42698fcb7",
+      "size": 4315,
+      "url": "https://api.github.com/repos/QwenLM/Qwen-Drive-1.0/git/blobs/cc1598dafaedceb031f051aad87442c42698fcb7"
+    },
+    {
+      "path": "src/qwen_drive/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3dd0d6c8dbfcb6bb19f328721576a8ca88fa8af5",
+      "size": 1707,
+      "url": "https://api.github.com/repos/QwenLM/Qwen-Drive-1.0/git/blobs/3dd0d6c8dbfcb6bb19f328721576a8ca88fa8af5"
+    },
+    {
+      "path": "src/qwen_drive/benchmarks.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04b1ac8704f2513f2d21f390d2213a20e572c947",
+      "size": 6936,
+      "url": "https://api.github.com/repos/QwenLM/Qwen-Drive-1.0/git/blobs/04b1ac8704f2513f2d21f390d2213a20e572c947"
+    },
+    {
+      "path": "src/qwen_drive/configuration_qwen_drive.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ebfb88ffb07a9a2aec4c2712de612b035baae4c5",
+      "size": 6935,
+      "url": "https://api.github.com/repos/QwenLM/Qwen-Drive-1.0/git/blobs/ebfb88ffb07a9a2aec4c2712de612b035baae4c5"
+    },
+    {
+      "path": "src/qwen_drive/images.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6fcd2094b82b349dbd08f2719a4bf086ade9ad9",
+      "size": 2807,
+      "url": "https://api.github.com/repos/QwenLM/Qwen-Drive-1.0/git/blobs/c6fcd2094b82b349dbd08f2719a4bf086ade9ad9"
+    },
+    {
+      "path": "src/qwen_drive/metrics.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a93318f60cf47c184c17cc93dc81c660596c51f",
+      "size": 6607,
+      "url": "https://api.github.com/repos/QwenLM/Qwen-Drive-1.0/git/blobs/3a93318f60cf47c184c17cc93dc81c660596c51f"
+    },
+    {
+      "path": "src/qwen_drive/modeling_qwen_drive.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6878fae8a2782c87f85d3bf87b16a04e95630caa",
+      "size": 17790,
+      "url": "https://api.github.com/repos/QwenLM/Qwen-Drive-1.0/git/blobs/6878fae8a2782c87f85d3bf87b16a04e95630caa"
+    },
+    {
+      "path": "src/qwen_drive/planning_expert.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac39c60b8d02cec9afd84a7b4ac04c8c06780fdb",
+      "size": 18106,
+      "url": "https://api.github.com/repos/QwenLM/Qwen-Drive-1.0/git/blobs/ac39c60b8d02cec9afd84a7b4ac04c8c06780fdb"
+    },
+    {
+      "path": "src/qwen_drive/scene.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6dc97d0c19d42ea6066cfa904c41b1a9d0cc20e5",
+      "size": 15549,
+      "url": "https://api.github.com/repos/QwenLM/Qwen-Drive-1.0/git/blobs/6dc97d0c19d42ea6066cfa904c41b1a9d0cc20e5"
+    },
+    {
+      "path": "src/qwen_drive/trajectory.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39cdb05d13759c0a6b09000bbb75e82e0fd9ddd0",
+      "size": 6174,
+      "url": "https://api.github.com/repos/QwenLM/Qwen-Drive-1.0/git/blobs/39cdb05d13759c0a6b09000bbb75e82e0fd9ddd0"
+    },
+    {
+      "path": "src/qwen_drive/visualize.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ddf6ebd7cfc07ef2322112e0a64c552040b9f5e0",
+      "size": 6173,
+      "url": "https://api.github.com/repos/QwenLM/Qwen-Drive-1.0/git/blobs/ddf6ebd7cfc07ef2322112e0a64c552040b9f5e0"
+    }
+  ]
+}

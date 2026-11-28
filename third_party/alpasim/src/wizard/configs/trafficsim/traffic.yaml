@@ -1,0 +1,44 @@
+# @package _global_
+# Neutral traffic service configuration for Drift-A.
+# The formal run_one.sh starts the comparison service directly.
+
+defaults:
+  - _self_
+
+runtime:
+  endpoints:
+    trafficsim:
+      skip: false
+
+services:
+  trafficsim:
+    image: ${services.runtime.image}
+    environments:
+      - OMP_NUM_THREADS=1
+      - MKL_NUM_THREADS=1
+    volumes:
+      - "${scenes.scene_cache}:/mnt/nre-data"
+      - "${wizard.log_dir}:/mnt/log_dir"
+      - "${repo-relative:'src'}:/repo/src"
+
+trafficsim:
+  hydra:
+    job:
+      chdir: false
+  server:
+    host: 0.0.0.0
+    port: 6200
+    log_file: null
+  traffic:
+    device: cuda
+    filter_distance_th: 100.0
+    predict_static: false
+    min_valid_history_steps: 5
+    height_continuity: true
+    height_bridge_max_s: 0.0
+    height_missing_reference_policy: error
+    loader:
+      usdz_folder: /mnt/nre-data
+      time_step: 0.1
+      num_history_steps: 16
+      prediction_steps: 15

@@ -1,0 +1,260 @@
+max_rollout_retries: 0
+scene_provider:
+  kind: usdz
+  usdz:
+    artifact_cache_size: 10
+    data_dir: /mnt/nre-data
+  trajdata:
+    cache_location: trajdata_cache
+    desired_dt: 0.1
+    load_vector_map: true
+    rebuild_cache: false
+    rebuild_maps: false
+    num_workers: 4
+    dataset:
+      extra_params:
+        num_timesteps_before: 30
+        num_timesteps_after: 80
+smooth_trajectories: true
+endpoints:
+  sensorsim_cache_size: '5'
+  renderer:
+    n_concurrent_rollouts: 4
+    skip: false
+  controller:
+    skip: false
+    n_concurrent_rollouts: 4
+  driver:
+    n_concurrent_rollouts: 4
+  physics:
+    n_concurrent_rollouts: 4
+    skip: false
+  trafficsim:
+    n_concurrent_rollouts: 4
+    skip: false
+renderer:
+  kind: sensorsim
+enable_autoresume: false
+extra_cameras:
+- logical_id: camera_cross_left_120fov
+  rig_to_camera:
+    translation_m:
+    - 1.646354
+    - 0.143369
+    - 1.521469
+    rotation_xyzw:
+    - 0.679354
+    - -0.207915
+    - 0.215233
+    - -0.670018
+  intrinsics:
+    model: opencv_pinhole
+    opencv_pinhole:
+      focal_length:
+      - 1545.0
+      - 1545.0
+      principal_point:
+      - 960.0
+      - 560.0
+      radial:
+      - -0.356123
+      - 0.172545
+      - -0.05231
+      - 0.0
+      - 0.0
+      - 0.0
+      tangential:
+      - -0.00213
+      - 0.000464
+      thin_prism:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+  resolution_hw:
+  - 1080
+  - 1920
+  shutter_type: ROLLING_TOP_TO_BOTTOM
+- logical_id: camera_front_wide_120fov
+  rig_to_camera:
+    translation_m:
+    - 1.6701
+    - -0.025875
+    - 1.522623
+    rotation_xyzw:
+    - 0.509222
+    - -0.503331
+    - 0.495086
+    - -0.49218
+  intrinsics:
+    model: opencv_pinhole
+    opencv_pinhole:
+      focal_length:
+      - 1545.0
+      - 1545.0
+      principal_point:
+      - 960.0
+      - 560.0
+      radial:
+      - -0.356123
+      - 0.172545
+      - -0.05231
+      - 0.0
+      - 0.0
+      - 0.0
+      tangential:
+      - -0.00213
+      - 0.000464
+      thin_prism:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+  resolution_hw:
+  - 1080
+  - 1920
+  shutter_type: ROLLING_TOP_TO_BOTTOM
+- logical_id: camera_cross_right_120fov
+  rig_to_camera:
+    translation_m:
+    - 1.626168
+    - -0.161517
+    - 1.526269
+    rotation_xyzw:
+    - 0.205424
+    - -0.674057
+    - 0.676355
+    - -0.214458
+  intrinsics:
+    model: opencv_pinhole
+    opencv_pinhole:
+      focal_length:
+      - 1545.0
+      - 1545.0
+      principal_point:
+      - 960.0
+      - 560.0
+      radial:
+      - -0.356123
+      - 0.172545
+      - -0.05231
+      - 0.0
+      - 0.0
+      - 0.0
+      tangential:
+      - -0.00213
+      - 0.000464
+      thin_prism:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+  resolution_hw:
+  - 1080
+  - 1920
+  shutter_type: ROLLING_TOP_TO_BOTTOM
+- logical_id: camera_rear_left_70fov
+  rig_to_camera:
+    translation_m:
+    - -0.486641
+    - -0.000595
+    - 1.486321
+    rotation_xyzw:
+    - 0.503851
+    - 0.497823
+    - -0.499723
+    - -0.498582
+  intrinsics:
+    model: opencv_pinhole
+    opencv_pinhole:
+      focal_length:
+      - 1545.0
+      - 1545.0
+      principal_point:
+      - 960.0
+      - 560.0
+      radial:
+      - -0.356123
+      - 0.172545
+      - -0.05231
+      - 0.0
+      - 0.0
+      - 0.0
+      tangential:
+      - -0.00213
+      - 0.000464
+      thin_prism:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+  resolution_hw:
+  - 1080
+  - 1920
+  shutter_type: ROLLING_TOP_TO_BOTTOM
+nr_workers: 1
+simulation_config:
+  n_sim_steps: 198
+  n_rollouts: 1
+  force_gt_duration_us: 3000000
+  skip_driver_during_force_gt: false
+  force_gt_frame_cache:
+    enabled: false
+    cache_dir: /mnt/nre-data/force_gt_frame_cache
+  send_recording_ground_truth: false
+  render_bundling: BATCH_RENDER_RGB
+  control_timestep_us: 100000
+  pose_reporting_interval_us: 0
+  planner_delay_us: 0
+  min_traffic_duration_us: 0
+  assert_zero_decision_delay: true
+  physics_update_mode: EGO_ONLY
+  route_generator_type: MAP
+  route_start_offset_m: 0.0
+  cameras:
+  - height: 900
+    width: 1600
+    logical_id: camera_front_wide_120fov
+    frame_interval_us: 250000
+    shutter_duration_us: 30000
+    observer_only: false
+  - height: 900
+    width: 1600
+    logical_id: camera_front_tele_30fov
+    frame_interval_us: 250000
+    shutter_duration_us: 30000
+    observer_only: true
+  - height: 900
+    width: 1600
+    logical_id: camera_cross_left_120fov
+    frame_interval_us: 250000
+    shutter_duration_us: 30000
+    observer_only: false
+  - height: 900
+    width: 1600
+    logical_id: camera_cross_right_120fov
+    frame_interval_us: 250000
+    shutter_duration_us: 30000
+    observer_only: false
+  - height: 900
+    width: 1600
+    logical_id: camera_rear_left_70fov
+    frame_interval_us: 250000
+    shutter_duration_us: 30000
+    observer_only: false
+  - height: 900
+    width: 1600
+    logical_id: camera_rear_right_70fov
+    frame_interval_us: 250000
+    shutter_duration_us: 30000
+    observer_only: true
+  traffic_actual_state_feedback: true
+  render_start_timestamp_us: 18342074498
+  first_ego_collision_termination: true
+prometheus:
+  worker_ports:
+  - 23080
+  url: null
+scenes:
+- scene_id: clipgt-31e55046-8717-4b57-bd9b-5dd01edf8f97
+  random_seed: 20260913

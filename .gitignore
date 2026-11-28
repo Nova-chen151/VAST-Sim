@@ -1,0 +1,43 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.DS_Store
+
+# Datasets, training outputs & logs
+/data/
+/outputs/
+/results/
+/runs/
+/lightning_logs/
+/wandb/
+/examples/input/
+/examples/output/
+
+# Keep checkpoint & runtime directory READMEs, ignore all downloaded weights/containers/caches
+/checkpoints/**
+!/checkpoints/**/
+!/checkpoints/**/README.md
+!/checkpoints/**/README.zh-CN.md
+
+/runtime/**
+!/runtime/**/
+!/runtime/**/README.md
+!/runtime/**/README.zh-CN.md
+
+# Local asset import manifests
+/assets/import_manifest.json
+
+# Large binary weights & container images anywhere in the tree
+*.ckpt
+*.pt
+*.pth
+*.jit
+*.safetensors
+*.bin
+*.sif
+*.img
+*.usdz

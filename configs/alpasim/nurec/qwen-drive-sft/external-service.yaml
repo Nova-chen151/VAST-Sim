@@ -1,0 +1,59 @@
+{
+  "route_source": "MAP",
+  "state_step_us": 100000,
+  "max_image_age_us": 150000,
+  "timeout_s": 180,
+  "num_candidates": 1,
+  "num_steps": 10,
+  "navigation": {
+    "command_distance_threshold": 3.0,
+    "min_lookahead_distance": 20.0
+  },
+  "cameras": {
+    "camera_front_wide_120fov": {
+      "yaw_degrees": [
+        -20,
+        20
+      ],
+      "distortion_model": "native",
+      "min_height": 720
+    },
+    "camera_cross_left_120fov": {
+      "yaw_degrees": [
+        20,
+        120
+      ],
+      "distortion_model": "native",
+      "min_height": 720
+    },
+    "camera_cross_right_120fov": {
+      "yaw_degrees": [
+        -120,
+        -20
+      ],
+      "distortion_model": "native",
+      "min_height": 720
+    }
+  },
+  "camera_offsets_us": [
+    -1500000,
+    -1000000,
+    -500000,
+    0
+  ],
+  "state_history_count": 16,
+  "replan_period_us": 500000,
+  "model_id": "qwen_drive_sft",
+  "source_dir": "${EXTRA_EGO_SOURCES}/qwen_drive",
+  "source_commit": "28091c1532e869bc7aee91fc0aef6b3e6fd0b2e0",
+  "weights_dir": "${EXTRA_EGO_ASSETS}/weights/qwen_drive",
+  "planner": "planner-sft",
+  "mode": "reasoning_planning",
+  "attention": "sdpa",
+  "max_reasoning_tokens": 256,
+  "view_tags": {
+    "camera_front_wide_120fov": "<FRONT VIEW>",
+    "camera_cross_left_120fov": "<FRONT LEFT VIEW>",
+    "camera_cross_right_120fov": "<FRONT RIGHT VIEW>"
+  }
+}

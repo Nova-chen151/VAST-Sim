@@ -1,0 +1,5 @@
+[alpasim.models]
+transfuser = alpasim_transfuser:TransfuserModel
+
+[alpasim.configs]
+transfuser = alpasim_transfuser.configs

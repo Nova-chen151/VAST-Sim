@@ -1,0 +1,20 @@
+{
+  "control_timestep_us": 100000,
+  "render_start_us": 18342074498,
+  "observation_start_us": 18345074498,
+  "observation_end_us": 18361874498,
+  "n_sim_steps": 198,
+  "duration_us": 19800000,
+  "seed": 20260913,
+  "backend": "nurec",
+  "model_id": "drivewam",
+  "ego": "drivewam",
+  "sha256": {
+    "generated-user-config-0.yaml": "eaeb010d7078611b8c33c18e33b0b19c68efb9d64ffcaf0d2636a8fc44c36a9b",
+    "driver-config.yaml": "7b7e9386f8e05cd5c79faf024068c8e639bb8020b562bfc7b435a1bfd9ec8a5f",
+    "controller-config.yaml": "75d16ea2c91c90912f7e4db22af4c51e921a2142058ea7a4a796314b31c6140a",
+    "eval-config.yaml": "e0adff6ec387401a41f21d3a52986e82d337a85cfcaa7086b78e95dcb94b6a82",
+    "external-service.yaml": "76a1e89f3d7f810b321745025faaaf7aed14cbef26ac2d35d8a94c9ae4344c06"
+  },
+  "configuration_campaign": "adversarial_nine_gt80_20261102"
+}

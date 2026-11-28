@@ -1,0 +1,20 @@
+{
+  "control_timestep_us": 100000,
+  "render_start_us": 18342074498,
+  "observation_start_us": 18345074498,
+  "observation_end_us": 18361874498,
+  "n_sim_steps": 198,
+  "duration_us": 19800000,
+  "seed": 20260913,
+  "backend": "nurec",
+  "model_id": "simwam",
+  "ego": "simwam",
+  "sha256": {
+    "generated-user-config-0.yaml": "208fa8af6dc7317a719e6d151ee11031c80b2d8dfaef4345baf97f3dc7c783dc",
+    "driver-config.yaml": "bf4fd8a78b5f5731ac95b718261e9cfe942123df070b99e119de01da6ce8f6af",
+    "controller-config.yaml": "75d16ea2c91c90912f7e4db22af4c51e921a2142058ea7a4a796314b31c6140a",
+    "eval-config.yaml": "e0adff6ec387401a41f21d3a52986e82d337a85cfcaa7086b78e95dcb94b6a82",
+    "external-service.yaml": "9b593a783cca63c64fa3da5b190a46feab8a291ca2c884f36e21325e69d64116"
+  },
+  "configuration_campaign": "adversarial_nine_gt80_20261102"
+}

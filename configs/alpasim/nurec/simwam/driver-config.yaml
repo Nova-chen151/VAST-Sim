@@ -1,0 +1,29 @@
+log_level: INFO
+model:
+  model_type: alpamayo1
+  checkpoint_path: EXTERNAL_SERVICE_simwam
+  device: cuda
+  force_determinism: false
+  image_decode_device: cuda
+  num_trajectory_samples: 1
+  trajectory_selection:
+    strategy: ALWAYS_FIRST
+    max_num_distance_points: 64
+    skip_first_n_distance_points: 0
+host: 0.0.0.0
+port: ???
+inference:
+  use_cameras:
+  - camera_front_wide_120fov
+  max_batch_size: 1
+  subsample_factor: 1
+  context_length: 4
+route:
+  default_command: 2
+  use_waypoint_commands: true
+  command_distance_threshold: 3.0
+  min_lookahead_distance: 20.0
+output_dir: /mnt/output/driver
+trajectory_optimizer:
+  enabled: false
+plot_debug_images: false

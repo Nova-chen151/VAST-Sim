@@ -1,0 +1,109 @@
+generated_from_training_split: true
+afm_cache_version: 2
+source_kind: processed_pickle_cache
+source_split: training
+num_scene_files: 486995
+history_steps: 11
+prediction_horizon: 20
+window_stride: 5
+no_slip_ratio:
+  vehicle: 0.2196369767189026
+  cyclist: 0.024567995220422745
+  pedestrian: 0.0
+no_slip_observation_count:
+  vehicle: 37794375
+  cyclist: 1861645
+action:
+  vehicle:
+    observed: true
+    source: full_womd_training_cache
+    mean:
+    - 0.267229825258255
+    - 0.0011568511836230755
+    - 0.00014826560800429434
+    std:
+    - 0.5041929483413696
+    - 0.05576053261756897
+    - 0.04798722267150879
+    count: 2912337000
+    p01:
+    - -0.01467087958008051
+    - -0.08325336873531342
+    - -0.02949882112443447
+    p50:
+    - 0.0
+    - 0.0
+    - 0.0
+    p99:
+    - 1.977013349533081
+    - 0.10025814175605774
+    - 0.03147292137145996
+  pedestrian:
+    observed: true
+    source: full_womd_training_cache
+    mean:
+    - 0.08979018032550812
+    - -0.00010693794320104644
+    - 0.00019940071797464043
+    std:
+    - 0.07321345061063766
+    - 0.032595861703157425
+    - 0.2406468391418457
+    count: 202253659
+    p01:
+    - -0.03494693338871002
+    - -0.041603486984968185
+    - -0.5175557136535645
+    p50:
+    - 0.10779932886362076
+    - -0.00011890276800841093
+    - 8.654594421386719e-05
+    p99:
+    - 0.2778237462043762
+    - 0.042069535702466965
+    - 0.5123701095581055
+  cyclist:
+    observed: true
+    source: full_womd_training_cache
+    mean:
+    - 0.38622230291366577
+    - -0.011202070862054825
+    - 0.0007516625919379294
+    std:
+    - 0.2572195827960968
+    - 0.15606220066547394
+    - 0.2120569795370102
+    count: 20879290
+    p01:
+    - -0.044535860419273376
+    - -0.11259835213422775
+    - -0.0983322262763977
+    p50:
+    - 0.3953203856945038
+    - -0.009741876274347305
+    - 0.0005197525024414062
+    p99:
+    - 0.9422838091850281
+    - 0.09059977531433105
+    - 0.10137701034545898
+cpd_position_scale:
+  vehicle: 6.4807179349730895
+  pedestrian: 1.2912117568998684
+  cyclist: 5.1906317118911005
+reconstruction_filter:
+  position_threshold: 0.10924413055181503
+  heading_threshold: 7.152557373046875e-07
+valid_action_count: 3135469949
+possible_action_count: 4487684240
+parallel_statistics:
+  protocol: afm_parallel_uniform_priority_merge_v1
+  sampling_seed: 202600
+  chunk_size: 512
+  workers: 48
+  start_method: fork
+  threads_per_worker: 1
+  sample_capacity: 500000
+  priority_keys: two independent float64 uniforms
+  reduction_order: sorted scene chunks; float64 moments
+  matches_original_serial_seed: false
+  full_directory_scan: true

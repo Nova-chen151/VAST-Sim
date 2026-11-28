@@ -1,0 +1,142 @@
+{
+  "architecture_version": "afm_prf_metric_v1",
+  "lr": 0.0005,
+  "lr_warmup_steps": 0,
+  "lr_total_steps": -1,
+  "lr_min_ratio": 0.05,
+  "flow_training_seed": 2026,
+  "flow_training_noise_scale": 1.0,
+  "diagnostics_interval_steps": 50,
+  "val_open_loop": true,
+  "val_closed_loop": true,
+  "n_batch_closed_val": 10,
+  "n_rollout_closed_val": 32,
+  "n_batch_wosac_metric": 10,
+  "wosac_metric": {
+    "protocol": "fast_2025",
+    "config_path": null
+  },
+  "n_vis_batch": 0,
+  "n_vis_scenario": 0,
+  "n_vis_rollout": 0,
+  "map_processor": {
+    "map_token_file": "vast/tokens/map_traj_token5.pkl",
+    "map_token_sampling": {
+      "num_k": 1,
+      "temp": 1.0
+    }
+  },
+  "encoder": {
+    "backend": "prf_mamba",
+    "hidden_dim": 112,
+    "num_freq_bands": 64,
+    "num_heads": 8,
+    "head_dim": 16,
+    "dropout": 0.0,
+    "hist_drop_prob": 0.0,
+    "num_map_layers": 3,
+    "num_agent_layers": 6,
+    "pl2pl_radius": 10,
+    "pl2a_radius": 30,
+    "a2a_radius": 60,
+    "time_span": 30,
+    "num_historical_steps": 11,
+    "mamba": {
+      "d_state": 8,
+      "d_conv": 4,
+      "expand": 1,
+      "dropout": 0.0,
+      "norm": "rmsnorm",
+      "residual_in_fp32": true,
+      "execution_backend": "cuda"
+    }
+  },
+  "initialization": {
+    "mode": "scratch",
+    "shared_checkpoint": null,
+    "allowed_missing_prefixes": [],
+    "weight_source": "ema"
+  },
+  "action": {
+    "dim": 3,
+    "prediction_horizon": 20,
+    "commit_steps": 5,
+    "stats_file": "assets/womd_stats.yaml",
+    "allow_synthetic_stats": false,
+    "require_causal_cache": true,
+    "synthetic_no_slip_ratio": {
+      "vehicle": 0.15,
+      "pedestrian": 0.0,
+      "cyclist": 0.08
+    },
+    "nonholonomic_lateral_target": "local_projection",
+    "nonholonomic_lateral_loss_weight": 1.0,
+    "window_mode": "random",
+    "window_stride": 1,
+    "validation_origin": 10,
+    "reconstruction_filter": {
+      "enabled": true,
+      "position_threshold": null,
+      "heading_threshold": null
+    }
+  },
+  "flow": {
+    "hidden_dim": 64,
+    "path": "affine_ot",
+    "backend": "conditional_mamba",
+    "num_layers": 2,
+    "d_state": 8,
+    "d_conv": 4,
+    "expand": 1,
+    "execution_backend": "cuda",
+    "head_backend": "execution_aware",
+    "future_social": {
+      "enabled": true,
+      "message_dim": 16,
+      "radius": 60.0,
+      "max_num_neighbors": 16,
+      "gate_max_value": 0.25
+    }
+  },
+  "flow_loss_channel_weights": {
+    "a_parallel": 1.0,
+    "a_perp": 1.0,
+    "a_psi": 1.0
+  },
+  "action_refiner": {
+    "enabled": false
+  },
+  "sampling": {
+    "solver": "heun",
+    "num_steps": 8,
+    "noise_scale": 0.85,
+    "noise_scale_sweep": [
+      0.85
+    ]
+  },
+  "decoder": {
+    "num_future_steps": 80
+  },
+  "ema": {
+    "enabled": true,
+    "decay": 0.999,
+    "validate_with_ema": true
+  },
+  "wosac_submission": {
+    "is_active": false,
+    "method_name": "VAST-Sim",
+    "authors": [
+      "Anonymous"
+    ],
+    "affiliation": "YOUR_AFFILIATION",
+    "description": "Mamba action flow matching for natural traffic simulation",
+    "method_link": "YOUR_METHOD_LINK",
+    "account_name": "YOUR_ACCOUNT_NAME"
+  },
+  "future_interaction": {
+    "enabled": false
+  },
+  "type_velocity_residual": {
+    "enabled": false
+  }
+}

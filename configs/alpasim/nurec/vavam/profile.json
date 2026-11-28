@@ -1,0 +1,19 @@
+{
+  "control_timestep_us": 100000,
+  "render_start_us": 18342074498,
+  "observation_start_us": 18345074498,
+  "observation_end_us": 18361874498,
+  "n_sim_steps": 198,
+  "duration_us": 19800000,
+  "seed": 20260913,
+  "backend": "nurec",
+  "model_id": "vavam",
+  "ego": "vavam",
+  "sha256": {
+    "generated-user-config-0.yaml": "7f69dc85524b83d0517e65f8a8b6638491e26dc6cbdddc422e501eb5def78a62",
+    "driver-config.yaml": "d316a56f35e11bbbed98b2c452d827c1da2962c0f8a9527f9bb0a0843a80a1b0",
+    "controller-config.yaml": "c0a2b260700d5640e8743cc69635c6a76d1abdacf03e5569aaf2a33b7da1e8fb",
+    "eval-config.yaml": "e0adff6ec387401a41f21d3a52986e82d337a85cfcaa7086b78e95dcb94b6a82"
+  },
+  "configuration_campaign": "adversarial_nine_gt80_20261102"
+}

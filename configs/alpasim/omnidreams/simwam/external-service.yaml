@@ -1,0 +1,33 @@
+{
+  "route_source": "MAP",
+  "state_step_us": 100000,
+  "max_image_age_us": 150000,
+  "timeout_s": 180,
+  "num_candidates": 1,
+  "num_steps": 10,
+  "navigation": {
+    "command_distance_threshold": 3.0,
+    "min_lookahead_distance": 20.0
+  },
+  "cameras": {
+    "camera_front_wide_120fov": {
+      # See drivewam.yaml: the logical front-wide slot is authoritative and
+      # NuRec calibration can report its optical yaw near +/-180 degrees.
+      "yaw_intervals": [[-180, 180]],
+      "distortion_model": "native",
+      "min_height": 704
+    }
+  },
+  "camera_offsets_us": [
+    0
+  ],
+  "state_history_count": 1,
+  "replan_period_us": 500000,
+  "model_id": "simwam",
+  "source_dir": "${EXTRA_EGO_SOURCES}/simwam",
+  "source_commit": "1433ee7e06a62bd8b89da74455df0d82bda7b726",
+  "weights_dir": "${EXTRA_EGO_ASSETS}/weights/simwam",
+  "wan_dir": "${EXTRA_EGO_ASSETS}/weights/wan22",
+  "text_context": "${EXTRA_EGO_ASSETS}/weights/simwam/fixed_text_context.pt",
+  "mode": "action_only"
+}

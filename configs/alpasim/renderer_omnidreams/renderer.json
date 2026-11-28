@@ -1,0 +1,14 @@
+{
+  "renderer": "OmniDreams",
+  "pipeline": "omnidreams-sv-2steps-chunk2-loc6-lightvae-lighttae-perf",
+  "checkpoint": "single_view/2b_res720p_30fps_i2v_hdmap_distilled.pt",
+  "checkpoint_revision": "253701787e2f99efec31aaab665d0d9e0cc1eb4a",
+  "checkpoint_sha256": "c7cb6f0ce1ca88a721c9ca9e72c690e447dad6efa9aebac22f405477d11dd62f",
+  "text_encoder": "nvidia/Cosmos-Reason1-7B@3210bec0495fdc7a8d3dbb8d58da5711eab4b423",
+  "autoencoders": [
+    "lightvaew2_1.pth",
+    "lighttaew2_1.pth"
+  ],
+  "runtime": "runtime/flashdreams.sif",
+  "runtime_overlay_scene_campaign_revision": "bbcc56d8d16977f79082cda518347a0ddbb47099"
+}

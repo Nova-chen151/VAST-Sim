@@ -1,0 +1,12 @@
+{
+  "records": [
+    {
+      "scene_uuid": "31e55046-8717-4b57-bd9b-5dd01edf8f97",
+      "model": "alpamayo_r1",
+      "environment": {
+        "GT_EGO_DRIVER_SOURCE": "/path/to/driver/alpasim_driver",
+        "GT_EGO_SUPPORT_ROOT": "/path/to/alpasim/support"
+      }
+    }
+  ]
+}

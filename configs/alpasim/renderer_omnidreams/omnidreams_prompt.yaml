@@ -1,0 +1,31 @@
+# Independent OmniDreams validation prompt. This file is deliberately outside
+# the formal AlpaSim/SceneMotionFM/HCS/CCFM configuration tree.
+runtime:
+  renderer:
+    kind: video_model
+    video_model_config:
+      fps: 30
+      text_prompt_positive: >-
+        A realistic urban driving scene from a low dashboard camera, clear
+        daylight, dry asphalt, natural colors, physically consistent shadows,
+        stable road geometry, and realistic parked vehicles.
+      text_prompt_negative: >-
+        blurry frames, flicker, temporal instability, warped road markings,
+        duplicated vehicles, floating objects, text, logos, and oversaturated colors.
+
+omnidreams:
+  model_repo: nvidia/omni-dreams-models
+  model_revision: 253701787e2f99efec31aaab665d0d9e0cc1eb4a
+  weight: single_view/2b_res720p_30fps_i2v_hdmap_distilled.pt
+  pipeline_config: omnidreams-sv-2steps-chunk2-loc6-lightvae-lighttae-perf
+  server_port: 50051
+  output_format: jpeg
+  jpeg_quality: 90
+
+comparison:
+  scene_suite: public_2604
+  scene_id: clipgt-16300901-6733-4d2e-addd-456cc090153b
+  camera: camera_front_wide_120fov
+  chunking: 8frame
+  driver_video_model: alpamayo1_5_1cam
+  driver_nurec: alpamayo1_5_1cam

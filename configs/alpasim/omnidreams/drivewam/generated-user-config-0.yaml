@@ -1,0 +1,88 @@
+max_rollout_retries: 2
+scene_provider:
+  kind: usdz
+  usdz:
+    artifact_cache_size: 10
+    data_dir: /mnt/nre-data
+  trajdata:
+    cache_location: trajdata_cache
+    desired_dt: 0.1
+    load_vector_map: true
+    rebuild_cache: false
+    rebuild_maps: false
+    num_workers: 4
+    dataset:
+      extra_params:
+        num_timesteps_before: 30
+        num_timesteps_after: 80
+smooth_trajectories: true
+endpoints:
+  sensorsim_cache_size: '5'
+  renderer:
+    n_concurrent_rollouts: 1
+    skip: false
+  controller:
+    skip: false
+    n_concurrent_rollouts: 1
+  driver:
+    n_concurrent_rollouts: 1
+    skip: false
+  physics:
+    n_concurrent_rollouts: 1
+    skip: false
+  trafficsim:
+    n_concurrent_rollouts: 1
+    skip: true
+renderer:
+  kind: video_model
+  video_model_config:
+    fps: 30
+    text_prompt_positive: Wide-angle urban street scene from a low, dashboard-level
+      viewpoint. A straight two-lane road with a faded center line and curbside parking
+      on both sides. Parked sedans and SUVs in neutral colors line the curbs. On the
+      right, a white stucco mid-rise building with blue fabric awnings, rectangular
+      windows, and small storefronts at street level. On the left, a low commercial
+      strip with dark trim, glass fronts, signage, and shaded sidewalks. Mature green
+      trees punctuate both sides. Clear blue sky with sparse soft clouds. Bright midday
+      sunlight, natural colors, realistic materials, crisp shadows, clean asphalt
+      texture.
+    text_prompt_negative: ''
+    first_chunk_frames: 5
+    chunk_frames: 8
+enable_autoresume: false
+nr_workers: 1
+simulation_config:
+  n_sim_steps: 75
+  n_rollouts: 1
+  force_gt_duration_us: 3099969
+  skip_driver_during_force_gt: true
+  force_gt_frame_cache:
+    enabled: false
+    cache_dir: /mnt/nre-data/force_gt_frame_cache
+  send_recording_ground_truth: false
+  render_bundling: BATCH_RENDER_RGB
+  control_timestep_us: 266664
+  pose_reporting_interval_us: 0
+  ego_mask_rig_config_id: hyperion_8_1
+  planner_delay_us: 0
+  min_traffic_duration_us: 3000000
+  assert_zero_decision_delay: true
+  physics_update_mode: EGO_ONLY
+  route_generator_type: MAP
+  route_start_offset_m: 0.0
+  cameras:
+  - height: 1080
+    width: 1920
+    logical_id: camera_front_wide_120fov
+    frame_interval_us: 33333
+    shutter_duration_us: 30000
+  render_start_timestamp_us: 18342074498
+  first_ego_collision_termination: true
+  traffic_actual_state_feedback: true
+prometheus:
+  worker_ports:
+  - 17360
+  url: null
+scenes:
+- scene_id: clipgt-31e55046-8717-4b57-bd9b-5dd01edf8f97
+  random_seed: 20260913

@@ -1,0 +1,37 @@
+{
+  "route_source": "MAP",
+  "state_step_us": 100000,
+  "max_image_age_us": 150000,
+  "timeout_s": 300,
+  "num_candidates": 1,
+  "num_steps": 10,
+  "navigation": {
+    "command_distance_threshold": 3.0,
+    "min_lookahead_distance": 20.0
+  },
+  "cameras": {
+    "camera_front_wide_120fov": {
+      "yaw_degrees": [
+        -20,
+        20
+      ],
+      "distortion_model": "native",
+      "min_height": 720
+    }
+  },
+  "camera_offsets_us": [
+    0
+  ],
+  "state_history_count": 1,
+  "replan_period_us": 4000000,
+  "model_id": "drivewam",
+  "source_dir": "${EXTRA_EGO_SOURCES}/drivewam",
+  "source_commit": "14d16d2412dc4d70af59a921cc450299f5207f10",
+  "weights_dir": "${EXTRA_EGO_ASSETS}/weights/drivewam",
+  "lingbot_dir": "${EXTRA_EGO_ASSETS}/weights/lingbot_va",
+  "vlm_dir": "${EXTRA_EGO_ASSETS}/weights/qwen3_vl_8b",
+  "mode": "online_autoregressive",
+  "num_video_steps": 3,
+  "video_denoise_fraction": 0.6,
+  "vlm_max_new_tokens": 256
+}

@@ -1,0 +1,13 @@
+{
+  "upstream": "https://github.com/NVlabs/alpasim",
+  "runtime_version": "0.134.0",
+  "license": "Apache-2.0; see original file notices",
+  "source_snapshot": "1df8c3aae1007b486eb0d7a04f1439de2c34aabf",
+  "source_kind": "supplied offline integration source overlays; base Alpasim is in pinned runtime container",
+  "local_changes": [
+    "relocated paths into VAST",
+    "traffic prior imports use canonical vast package",
+    "centralized checkpoint paths"
+  ],
+  "base_source_note": "Not claimed to be an unmodified or complete upstream Git checkout."
+}

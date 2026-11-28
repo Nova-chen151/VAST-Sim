@@ -1,0 +1,44 @@
+{
+  "scene": "31e55046-8717-4b57-bd9b-5dd01edf8f97",
+  "supported": {
+    "alpamayo-r1": [
+      "nurec",
+      "omnidreams"
+    ],
+    "alpamayo-1.5": [
+      "nurec",
+      "omnidreams"
+    ],
+    "alpamayo2": [
+      "nurec",
+      "omnidreams"
+    ],
+    "qwen-drive-sft": [
+      "nurec"
+    ],
+    "qwen-drive-rl": [
+      "nurec"
+    ],
+    "drivewam": [
+      "nurec",
+      "omnidreams"
+    ],
+    "simwam": [
+      "nurec",
+      "omnidreams"
+    ],
+    "transfuser": [
+      "nurec"
+    ],
+    "vavam": [
+      "nurec",
+      "omnidreams"
+    ]
+  },
+  "source_digests": {
+    "drivers/frozen": "9dfaa56dcb3a452956afbde4ed21092f9e6b93095a896c0b6b751f7f4f661b7d",
+    "drivers/support": "ca172652faeda640bdc6894fb05c8e25d1da664878049774b9fd06aa9efb7e79",
+    "drivers/plugins/nurec": "10c1b4b1dfefea4923d5e23276071aeeacd2b34238dc2aa72ee63844521e9508",
+    "drivers/plugins/omnidreams": "omni_ego_compat"
+  }
+}
