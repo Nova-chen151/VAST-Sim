@@ -211,6 +211,7 @@
       h_eco: 'Open-source ecosystem.<span class="dim">Acknowledgements.</span>',
       footer_desc: 'Prior-constrained adversarial traffic scenario generation for end-to-end autonomous driving testing.',
       footer_sec: 'Sections', footer_res: 'Resources', footer_logo_lbl: 'Logo:', back_top: 'Back to top ↑',
+      footer_visitors: 'Visitors', footer_views: 'Views',
     },
     zh: {
       nav_overview: '概览', nav_method: '方法', nav_benchmarks: '榜单', nav_scenarios: '场景', nav_closed_loop: '3D 闭环', nav_code: '代码 ↗',
@@ -252,6 +253,7 @@
       h_eco: '开源生态。<span class="dim">项目致谢。</span>',
       footer_desc: '面向端到端自动驾驶测试的先验约束对抗交通场景生成框架。',
       footer_sec: '导航', footer_res: '资源', footer_logo_lbl: 'Logo：', back_top: '返回顶部 ↑',
+      footer_visitors: '访客数', footer_views: '总浏览量',
     },
   };
 
@@ -785,6 +787,83 @@
     }
   }
 
+  function initVisitorCounter() {
+    const uvEl = document.getElementById('busuanzi_value_site_uv');
+    const pvEl = document.getElementById('busuanzi_value_site_pv');
+    if (!uvEl || !pvEl) return;
+
+    const formatNumeric = el => {
+      const raw = (el.textContent || '').trim();
+      if (/^\d{4,}$/.test(raw)) el.textContent = Number(raw).toLocaleString();
+    };
+
+    const isLocal = location.protocol === 'file:' ||
+      location.hostname === 'localhost' ||
+      location.hostname === '127.0.0.1' ||
+      location.hostname === '[::1]';
+
+    if (isLocal) {
+      try {
+        const pv = (parseInt(localStorage.getItem('vast-local-pv') || '0', 10) || 0) + 1;
+        localStorage.setItem('vast-local-pv', String(pv));
+        let uv = parseInt(localStorage.getItem('vast-local-uv') || '0', 10) || 0;
+        if (!uv) {
+          uv = 1;
+          localStorage.setItem('vast-local-uv', '1');
+        }
+        uvEl.textContent = uv.toLocaleString();
+        pvEl.textContent = pv.toLocaleString();
+      } catch {
+        uvEl.textContent = '1';
+        pvEl.textContent = '1';
+      }
+      return;
+    }
+
+    const hasValue = () => /\d/.test(uvEl.textContent || '') || /\d/.test(pvEl.textContent || '');
+    const hasBothValues = () => /\d/.test(uvEl.textContent || '') && /\d/.test(pvEl.textContent || '');
+    const providers = [
+      'https://events.vercount.one/js',
+      'https://cn.vercount.one/js',
+      'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js',
+    ];
+
+    let idx = 0;
+    let fallbackTimer = null;
+
+    const observer = new MutationObserver(() => {
+      if (hasValue()) {
+        clearTimeout(fallbackTimer);
+        formatNumeric(uvEl);
+        formatNumeric(pvEl);
+      }
+      if (hasBothValues()) {
+        observer.disconnect();
+      }
+    });
+    observer.observe(uvEl, { childList: true, characterData: true, subtree: true });
+    observer.observe(pvEl, { childList: true, characterData: true, subtree: true });
+
+    function loadNext() {
+      if (hasValue() || idx >= providers.length) return;
+      const src = providers[idx++];
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = src;
+      script.onerror = () => {
+        clearTimeout(fallbackTimer);
+        loadNext();
+      };
+      document.head.appendChild(script);
+      clearTimeout(fallbackTimer);
+      fallbackTimer = setTimeout(() => {
+        if (!hasValue()) loadNext();
+      }, 4500);
+    }
+
+    loadNext();
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     onEl('theme-toggle', 'click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark'));
     onEl('lang-toggle', 'click', () => applyLanguage(state.lang === 'en' ? 'zh' : 'en'));
@@ -853,6 +932,7 @@
     initNaturalisticGallery();
     initLightbox();
     initScrollBehaviors();
+    initVisitorCounter();
     applyTheme(state.theme);
     applyLanguage(state.lang);
   });

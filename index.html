@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Red+Hat+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=visitor-counter" />
 </head>
 <body>
 
@@ -510,10 +510,17 @@
 
       <div class="footer__bottom">
         <span>VAST-Sim · From Realistic to Adversarial Traffic Simulation</span>
-        <div style="display:inline-flex;align-items:center;gap:8px;">
-          <span data-i18n="footer_logo_lbl">Logo:</span>
-          <button type="button" class="btn-small" style="height:28px;padding:0 10px;font-size:12px;" data-logo-style="glacial">Glacial Meteor</button>
-          <button type="button" class="btn-small" style="height:28px;padding:0 10px;font-size:12px;" data-logo-style="lidar">3D LiDAR</button>
+        <div class="footer__bottom-right">
+          <div class="footer-stats" aria-label="Visitor statistics">
+            <span class="footer-stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="footer-stat-label" data-i18n="footer_visitors">Visitors</span><strong class="footer-stat-value" id="busuanzi_value_site_uv">--</strong></span>
+            <span class="footer-stat-sep" aria-hidden="true"></span>
+            <span class="footer-stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span class="footer-stat-label" data-i18n="footer_views">Views</span><strong class="footer-stat-value" id="busuanzi_value_site_pv">--</strong></span>
+          </div>
+          <div class="footer__logo-switch">
+            <span data-i18n="footer_logo_lbl">Logo:</span>
+            <button type="button" class="btn-small" style="height:28px;padding:0 10px;font-size:12px;" data-logo-style="glacial">Glacial Meteor</button>
+            <button type="button" class="btn-small" style="height:28px;padding:0 10px;font-size:12px;" data-logo-style="lidar">3D LiDAR</button>
+          </div>
         </div>
       </div>
     </div>
@@ -531,6 +538,6 @@
     </div>
   </div>
 
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/app.js?v=visitor-counter"></script>
 </body>
 </html>
