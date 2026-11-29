@@ -11,7 +11,7 @@
 ### *From Realistic to Adversarial: Diverse Traffic Scenario Generation for End-to-End Autonomous Driving Testing*
 
 [![Paper](https://img.shields.io/badge/Paper-Coming_Soon-A42C25?style=for-the-badge&logo=arxiv&logoColor=white)](#)
-[![Project Page](https://img.shields.io/badge/Project_Page-VAST--Sim-5F259F?style=for-the-badge&logo=homepage&logoColor=white)](#)
+[![Project Page](https://img.shields.io/badge/Project_Page-VAST--Sim-5F259F?style=for-the-badge&logo=homepage&logoColor=white)](https://nova-chen151.github.io/VAST-Sim/)
 [![Checkpoints](https://img.shields.io/badge/Checkpoints-Guide-ffc107?style=for-the-badge&logo=huggingface&logoColor=white)](./checkpoints/README.md)
 [![License](https://img.shields.io/badge/LICENSE-Apache--2.0-019B8F?style=for-the-badge&logo=apache&logoColor=white)](./LICENSE)
 
