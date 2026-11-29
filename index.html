@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VAST-Sim | From Realistic to Adversarial Traffic Scenario Generation</title>
+  <meta name="description" content="VAST-Sim: From Realistic to Adversarial — Diverse Traffic Scenario Generation for End-to-End Autonomous Driving Testing." />
+  <meta property="og:title" content="VAST-Sim · Diverse Adversarial Traffic Scenario Generation" />
+  <meta property="og:image" content="assets/figures/overview.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo/vast_sim_logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Red+Hat+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ======================================================================
+       Sticky Top Navigation Bar
+       ====================================================================== -->
+  <header class="navbar navbar--over-hero" id="navbar">
+    <div class="container container--wide navbar__inner">
+      <a class="navbar__brand" href="#top" aria-label="VAST-Sim Home">
+        <img id="nav-logo" class="navbar__logo" src="assets/logo/vast_sim_logo.svg" alt="VAST-Sim" />
+      </a>
+
+      <nav class="navbar__links" aria-label="Primary navigation">
+        <a class="nav-link" href="#overview" data-i18n="nav_overview">Overview</a>
+        <a class="nav-link" href="#method" data-i18n="nav_method">Method</a>
+        <a class="nav-link" href="#benchmarks" data-i18n="nav_benchmarks">Benchmarks</a>
+        <a class="nav-link" href="#scenarios" data-i18n="nav_scenarios">Scenarios</a>
+        <a class="nav-link" href="#closed-loop" data-i18n="nav_closed_loop">3D Closed-Loop</a>
+        <a class="nav-link" href="https://github.com/Nova-chen151/VAST-Sim" target="_blank" rel="noopener" data-i18n="nav_code">Code ↗</a>
+      </nav>
+
+      <div class="navbar__controls">
+        <button type="button" class="nav-icon-btn" id="lang-toggle" aria-label="Switch language">
+          <span data-i18n="lang_btn">中文</span>
+        </button>
+        <button type="button" class="nav-icon-btn" id="theme-toggle" aria-label="Toggle color theme">
+          <svg id="theme-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-label" data-i18n="theme_dark">Dark</span>
+        </button>
+        <button type="button" class="nav-icon-btn nav-menu-btn" id="nav-menu-btn" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <a class="nav-link" href="#overview" data-i18n="nav_overview">Overview</a>
+    <a class="nav-link" href="#method" data-i18n="nav_method">Method</a>
+    <a class="nav-link" href="#benchmarks" data-i18n="nav_benchmarks">Benchmarks</a>
+    <a class="nav-link" href="#scenarios" data-i18n="nav_scenarios">Scenarios</a>
+    <a class="nav-link" href="#closed-loop" data-i18n="nav_closed_loop">3D Closed-Loop</a>
+    <a class="nav-link" href="https://github.com/Nova-chen151/VAST-Sim" target="_blank" rel="noopener" data-i18n="nav_code">Code ↗</a>
+  </nav>
+
+  <!-- ======================================================================
+       Full-Bleed Live Video Hero (图一风格 · 视频背景 · index 标题形式)
+       ====================================================================== -->
+  <section class="hero" id="top">
+    <video class="hero__video" autoplay loop muted playsinline preload="auto" poster="assets/figures/hero_bg_poster.jpg" src="assets/videos/hero_bg.mp4" aria-hidden="true"></video>
+    <div class="hero__vignette" aria-hidden="true"></div>
+
+    <div class="container hero__content">
+      <div class="hero__logo-stage">
+        <img id="hero-logo" class="hero__logo-img" src="assets/logo/vast_sim_logo.svg" alt="VAST-Sim Dynamic Logo" />
+      </div>
+
+      <div class="hero__lightbar" aria-hidden="true"></div>
+
+      <h1 class="hero__title" data-i18n-html="hero_title">
+        From realistic to adversarial. <span class="dim">Diverse traffic scenarios for end-to-end driving.</span>
+      </h1>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary-light" href="#scenarios">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <span data-i18n="cta_scenarios">Explore Scenarios</span>
+        </a>
+        <a class="btn btn--glass" href="#closed-loop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          <span data-i18n="cta_closed_loop">3D Closed-Loop</span>
+        </a>
+        <a class="btn btn--glass" href="#benchmarks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          <span data-i18n="cta_benchmarks">Benchmarks</span>
+        </a>
+        <a class="btn btn--glass" href="https://github.com/Nova-chen151/VAST-Sim" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.16v3.2c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          <span data-i18n="cta_code">GitHub Code</span>
+        </a>
+        <a class="btn btn--glass" href="https://github.com/Nova-chen151/VAST-Sim/tree/main/checkpoints" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span data-i18n="cta_checkpoints">Checkpoints</span>
+        </a>
+        <span class="btn btn--muted-pill" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+          <span data-i18n="cta_paper">Paper (Coming Soon)</span>
+        </span>
+      </div>
+
+      <div class="hero__meta-row">
+        <button type="button" class="hero__meta-btn is-active" data-logo-style="glacial">Glacial</button>
+        <span class="meta-dot">·</span>
+        <button type="button" class="hero__meta-btn" data-logo-style="lidar">LiDAR</button>
+        <span class="meta-dot">·</span>
+        <button type="button" class="hero__meta-btn" id="replay-hero-logo" title="Replay logo">↻</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Section 1 · Overview, TL;DR, Abstract & Pareto Front (Fig. 1)
+       ====================================================================== -->
+  <section class="section" id="overview">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n-html="h_overview">Realistic traffic prior.<span class="dim">Diverse adversarial stress.</span></h2>
+      </div>
+
+      <div class="overview-grid">
+        <div class="abstract-box">
+          <h3 data-i18n="h_abstract">Abstract</h3>
+          <p data-i18n-html="abs_p1">
+            End-to-end autonomous driving models rely on safety-critical traffic interactions to reveal hidden policy failures, yet collecting long-tailed hazards in the real world is prohibitively expensive. Existing adversarial generators suffer from an inherent <strong>realism–diversity–attack-effectiveness trilemma</strong>: optimizing for collision success collapses interaction diversity, whereas strictly preserving naturalistic behavior weakens failure exposure.
+          </p>
+          <p data-i18n-html="abs_p2">
+            We propose <strong>VAST-Sim</strong>, a two-stage prior-constrained adversarial alignment paradigm that decouples naturalistic flow prior learning from diversity-preserving adversarial adaptation via IDA-GRPO. Experiments on <strong>Waymo (WOMD / WOSAC)</strong>, <strong>nuScenes</strong>, and <strong>3D closed-loop simulation</strong> (NuRec &amp; OmniDreams) demonstrate a balanced Pareto frontier while uncovering sharp E2E policy vulnerabilities.
+          </p>
+        </div>
+
+        <figure class="figure-card" style="margin:0;">
+          <div class="figure-frame" data-lightbox-src="assets/figures/fig1_pareto.png" data-lightbox-title="Realism, Diversity, and Attack Effectiveness Pareto Frontier">
+            <img src="assets/figures/fig1_pareto.png" alt="Pareto front of Realism, Diversity, and Attack Effectiveness" loading="eager" />
+            <span class="figure-zoom-hint">⤢ Zoom</span>
+          </div>
+          <figcaption class="figure-caption" data-i18n-html="fig1_cap">
+            <strong>Pareto Frontier.</strong> IDA-GRPO lifts ASR from 0.06 → 0.69 while preserving 0.76 RMM and 3.22 m APD.
+          </figcaption>
+        </figure>
+      </div>
+
+      <article class="tldr-card">
+        <h3 class="tldr-card__title" data-i18n="tldr_title">TL;DR · Two-Stage Prior-Constrained Adversarial Alignment</h3>
+        <ul class="tldr-list">
+          <li>
+            <span class="tldr-emoji" aria-hidden="true">🏗️</span>
+            <span data-i18n-html="tldr_1"><strong>Interactive Mamba Flow Prior:</strong> Compact 4.38M bidirectional Mamba flow model with MHE and EA generates realistic, diverse multi-agent traffic at 10.38 rollouts/s.</span>
+          </li>
+          <li>
+            <span class="tldr-emoji" aria-hidden="true">🚀</span>
+            <span data-i18n-html="tldr_2"><strong>Interaction Diversity-Aware GRPO (IDA-GRPO):</strong> Asymmetric self-play pairs avoidability-guided adversarial rewards with ego-relative interaction novelty and KL anchoring to prevent mode collapse.</span>
+          </li>
+          <li>
+            <span class="tldr-emoji" aria-hidden="true">🔬</span>
+            <span data-i18n-html="tldr_3"><strong>3D Closed-Loop E2E Testbed:</strong> Built on AlpaSim with NuRec and OmniDreams backends, exposing up to <strong>52.5% PDMS⋆ degradation</strong> across 9 modern E2E policies.</span>
+          </li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Section 2 · Framework & Methodology
+       ====================================================================== -->
+  <section class="section section--alt" id="method">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n-html="h_method">One compact flow prior.<span class="dim">Aligned for adversarial diversity.</span></h2>
+      </div>
+
+      <figure class="figure-card" style="margin:0;">
+        <div class="figure-frame" data-lightbox-src="assets/figures/overview.png" data-lightbox-title="Overview of the VAST-Sim Architecture">
+          <img src="assets/figures/overview.png" alt="Overview of VAST-Sim" loading="lazy" />
+          <span class="figure-zoom-hint">⤢ Zoom</span>
+        </div>
+      </figure>
+
+      <div class="stage-grid">
+        <article class="stage-card">
+          <span class="stage-num">01</span>
+          <h3 data-i18n="st1_h">Interactive Flow Prior</h3>
+          <p data-i18n="st1_p">Causal temporal Mamba + map-agent &amp; agent-agent attention encode scene context; a bidirectional Mamba flow decoder with MHE and EA samples joint actions via 8-step Heun integration.</p>
+        </article>
+
+        <article class="stage-card">
+          <span class="stage-num">02</span>
+          <h3 data-i18n="st2_h">IDA-GRPO Alignment</h3>
+          <p data-i18n="st2_p">Asymmetric self-play freezes ego &amp; background agents while optimizing only the adversarial decoder with avoidability rewards, ego-relative novelty, and KL regularization.</p>
+        </article>
+
+        <article class="stage-card">
+          <span class="stage-num">03</span>
+          <h3 data-i18n="st3_h">3D Closed-Loop Testing</h3>
+          <p data-i18n="st3_p">Feasibility-checked 2D trajectories lift into 3D poses inside AlpaSim, rendered via NuRec 3DGS or OmniDreams to stress-test VLAs, World-Action Models, and Sensor-Fusion policies.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Section 3 · Interactive Benchmark Leaderboards
+       ====================================================================== -->
+  <section class="section" id="benchmarks">
+    <div class="container container--wide">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n-html="h_bench">Balanced on the Pareto front.<span class="dim">Verified across four benchmarks.</span></h2>
+      </div>
+
+      <div class="bench-toolbar">
+        <div class="segmented" role="tablist" aria-label="Benchmark datasets">
+          <button type="button" class="seg-btn is-active" role="tab" data-bench-tab="wosac" data-i18n="tab_wosac">WOSAC Naturalistic</button>
+          <button type="button" class="seg-btn" role="tab" data-bench-tab="womd_adv" data-i18n="tab_womd">WOMD Adversarial</button>
+          <button type="button" class="seg-btn" role="tab" data-bench-tab="nuscenes" data-i18n="tab_nusc">nuScenes Transfer</button>
+          <button type="button" class="seg-btn" role="tab" data-bench-tab="nurec" data-i18n="tab_nurec">3D NuRec E2E</button>
+          <button type="button" class="seg-btn" role="tab" data-bench-tab="omnidreams" data-i18n="tab_omni">3D OmniDreams E2E</button>
+        </div>
+
+        <div class="bench-controls">
+          <input type="search" class="search-input" id="bench-search" placeholder="Filter method or policy..." data-i18n-placeholder="search_ph" aria-label="Filter table rows" />
+          <button type="button" class="btn-small" id="bench-reset" data-i18n="reset_btn">Reset</button>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-card__head">
+          <h3 class="table-card__title" id="bench-table-title">Closed-Loop Naturalistic Traffic Simulation (WOSAC 2025)</h3>
+          <div class="rank-legend" aria-label="Rank color key">
+            <span class="rank-chip rank-chip--1" data-i18n="rank_1st">1st</span>
+            <span class="rank-chip rank-chip--2" data-i18n="rank_2nd">2nd</span>
+            <span class="rank-chip rank-chip--3" data-i18n="rank_3rd">3rd</span>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead id="bench-thead"></thead>
+            <tbody id="bench-tbody"></tbody>
+          </table>
+        </div>
+        <div class="table-footnote" id="bench-footnote"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Section 4 · 2D Scenarios (Realistic & Diverse → Adversarial)
+       ====================================================================== -->
+  <section class="section section--alt" id="scenarios">
+    <div class="container container--wide">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n-html="h_scen">From naturalistic to adversarial.<span class="dim">Diverse traffic behaviors across topologies.</span></h2>
+      </div>
+
+      <!-- Part 1: Naturalistic Traffic Prior (8 Topologies) -->
+      <div class="studio-block">
+        <div class="studio-subheader">
+          <h3 data-i18n="nat_h">Naturalistic Traffic Prior (8 Topologies)</h3>
+          <div class="bench-controls">
+            <div class="segmented" role="tablist">
+              <button type="button" class="seg-btn is-active" data-nat-filter="all" data-i18n="f_all">All (8)</button>
+              <button type="button" class="seg-btn" data-nat-filter="highway" data-i18n="f_hwy">Highway (3)</button>
+              <button type="button" class="seg-btn" data-nat-filter="junction" data-i18n="f_junc">Junctions (2)</button>
+              <button type="button" class="seg-btn" data-nat-filter="roundabout" data-i18n="f_rnd">Roundabouts (3)</button>
+            </div>
+            <button type="button" class="btn-small" id="nat-play-all" data-i18n="play_all">Play All</button>
+          </div>
+        </div>
+
+        <div class="nat-grid">
+          <article class="nat-card" data-cat="highway"><h4 class="nat-card__title">Ramp approach</h4><div class="video-wrap video-wrap--light"><video class="video-nat-aspect" controls loop muted playsinline preload="metadata" src="assets/videos/naturalistic/scene-03.mp4"></video></div></article>
+          <article class="nat-card" data-cat="highway"><h4 class="nat-card__title">Multilane highway traffic</h4><div class="video-wrap video-wrap--light"><video class="video-nat-aspect" controls loop muted playsinline preload="metadata" src="assets/videos/naturalistic/scene-05.mp4"></video></div></article>
+          <article class="nat-card" data-cat="junction"><h4 class="nat-card__title">Turning at an urban junction</h4><div class="video-wrap video-wrap--light"><video class="video-nat-aspect" controls loop muted playsinline preload="metadata" src="assets/videos/naturalistic/scene-09.mp4"></video></div></article>
+          <article class="nat-card" data-cat="highway"><h4 class="nat-card__title">Diverging maneuvers</h4><div class="video-wrap video-wrap--light"><video class="video-nat-aspect" controls loop muted playsinline preload="metadata" src="assets/videos/naturalistic/scene-11.mp4"></video></div></article>
+          <article class="nat-card" data-cat="junction"><h4 class="nat-card__title">Crossing traffic</h4><div class="video-wrap video-wrap--light"><video class="video-nat-aspect" controls loop muted playsinline preload="metadata" src="assets/videos/naturalistic/scene-12.mp4"></video></div></article>
+          <article class="nat-card" data-cat="roundabout"><h4 class="nat-card__title">Roundabout circulation &amp; exit</h4><div class="video-wrap video-wrap--light"><video class="video-nat-aspect" controls loop muted playsinline preload="metadata" src="assets/videos/naturalistic/scene-r01.mp4"></video></div></article>
+          <article class="nat-card" data-cat="roundabout"><h4 class="nat-card__title">Roundabout turning &amp; exit</h4><div class="video-wrap video-wrap--light"><video class="video-nat-aspect" controls loop muted playsinline preload="metadata" src="assets/videos/naturalistic/scene-r02.mp4"></video></div></article>
+          <article class="nat-card" data-cat="roundabout"><h4 class="nat-card__title">Turning between parked vehicles</h4><div class="video-wrap video-wrap--light"><video class="video-nat-aspect" controls loop muted playsinline preload="metadata" src="assets/videos/naturalistic/scene-p04.mp4"></video></div></article>
+        </div>
+      </div>
+
+      <!-- Part 2: Qualitative Trajectory Diversity Across 8 Models -->
+      <div class="studio-block">
+        <div class="studio-subheader">
+          <h3 data-i18n="div_h">Qualitative Trajectory Diversity Across 8 Models</h3>
+        </div>
+        <figure class="figure-card" style="margin:0;">
+          <div class="figure-frame" data-lightbox-src="assets/figures/diversity_wide.png" data-lightbox-title="Qualitative Trajectory Diversity Across 8 Models (64 Sampled Trajectories)">
+            <img src="assets/figures/diversity_wide.png" alt="8-model horizontal trajectory diversity comparison: SMART, CAT-K, TrajTok, ECoSim, UniMM, CDPT, VBD, VAST-Sim" loading="lazy" />
+            <span class="figure-zoom-hint">⤢ Zoom</span>
+          </div>
+        </figure>
+      </div>
+
+      <!-- Part 3: Adversarial Multi-Mode Diversity (Recorded GT vs. 4× G1) -->
+      <div class="studio-block">
+        <div class="studio-subheader">
+          <h3 data-i18n="adv_h">Adversarial Multi-Mode Diversity (Recorded GT vs. 4× G1)</h3>
+          <div class="bench-controls">
+            <div class="segmented" role="tablist">
+              <button type="button" class="seg-btn is-active" data-adv-cat="vehicle" data-i18n="adv_tab_veh">Vehicle–Vehicle (4)</button>
+              <button type="button" class="seg-btn" data-adv-cat="pedestrian" data-i18n="adv_tab_ped">Vehicle–Pedestrian (2)</button>
+            </div>
+            <button type="button" class="btn-small" id="adv-view-all-btn" data-i18n="view_all_btn">Show All Clips</button>
+          </div>
+        </div>
+
+        <div class="case-grid" id="adv-case-grid"></div>
+
+        <div id="adv-single-stage">
+          <div class="sync-bar">
+            <button type="button" class="btn-small is-primary" id="adv-play-btn">▶ Play</button>
+            <div class="sync-slider-wrap">
+              <input type="range" class="sync-slider" id="adv-slider" min="0" max="7.4" step="0.05" value="0" aria-label="Adversarial clip timeline" />
+              <span class="sync-time" id="adv-time">0.0s</span>
+            </div>
+            <div class="speed-group">
+              <button type="button" class="speed-btn" data-speed-group="adv" data-rate="0.5">0.5×</button>
+              <button type="button" class="speed-btn is-active" data-speed-group="adv" data-rate="1">1×</button>
+              <button type="button" class="speed-btn" data-speed-group="adv" data-rate="1.5">1.5×</button>
+            </div>
+          </div>
+
+          <div class="video-stage">
+            <div class="video-stage__header">
+              <h4 class="video-stage__title" id="adv-stage-title">Freeway side contact</h4>
+              <span class="video-stage__meta">Recorded GT · G1 #1–#4</span>
+            </div>
+            <div class="video-wrap video-wrap--light">
+              <video id="adv-main-video" class="video-strip-aspect" controls loop muted playsinline preload="metadata" src="assets/videos/adversarial/gt_g1_vehicle_01_5399ded6fcd18746.mp4"></video>
+            </div>
+          </div>
+        </div>
+
+        <div class="adv-all-stack" id="adv-all-stack" style="display:none;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Section 5 · 3D Closed-Loop E2E Policy Testing (Naturalistic Multi-Policy → Adversarial)
+       ====================================================================== -->
+  <section class="section" id="closed-loop">
+    <div class="container container--wide">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n-html="h_cl">From 2D rollouts to 3D vision.<span class="dim">Nine policies under closed-loop stress.</span></h2>
+      </div>
+
+      <!-- Part 1: Multi-Policy & Dual-Renderer Explorer (Naturalistic & Diverse Policies) -->
+      <div class="studio-block">
+        <div class="studio-subheader">
+          <h3 data-i18n="cl_pol_h">Multi-Policy &amp; Dual-Renderer Explorer (NuRec vs. OmniDreams)</h3>
+          <div class="bench-controls">
+            <div class="segmented" role="tablist">
+              <button type="button" class="seg-btn is-active" data-renderer-btn="nurec">NuRec 3DGS (9)</button>
+              <button type="button" class="seg-btn" data-renderer-btn="omnidreams">OmniDreams (6)</button>
+            </div>
+            <button type="button" class="btn-small" id="compare-toggle-btn" data-i18n="compare_toggle">Compare Mode</button>
+          </div>
+        </div>
+
+        <div class="policy-pills" id="policy-pills" role="tablist"></div>
+
+        <div class="sync-bar">
+          <button type="button" class="btn-small is-primary" id="pol-play-btn">▶ Play</button>
+          <div class="sync-slider-wrap">
+            <input type="range" class="sync-slider" id="pol-slider" min="0" max="19.8" step="0.1" value="0" aria-label="Closed-loop policy timeline" />
+            <span class="sync-time" id="pol-time">0.0s</span>
+          </div>
+          <div class="compare-controls" id="compare-controls" style="display:none;">
+            <select class="compare-select" id="cmp-renderer-sel" aria-label="Comparison renderer">
+              <option value="nurec">NuRec 3DGS</option>
+              <option value="omnidreams" selected>OmniDreams</option>
+            </select>
+            <select class="compare-select" id="cmp-policy-sel" aria-label="Comparison policy"></select>
+          </div>
+          <div class="speed-group">
+            <button type="button" class="speed-btn" data-speed-group="pol" data-rate="0.5">0.5×</button>
+            <button type="button" class="speed-btn is-active" data-speed-group="pol" data-rate="1">1×</button>
+            <button type="button" class="speed-btn" data-speed-group="pol" data-rate="1.5">1.5×</button>
+          </div>
+        </div>
+
+        <div class="compare-stack">
+          <div class="video-stage">
+            <div class="video-stage__header">
+              <h4 class="video-stage__title" id="pol-vid-a-title">NuRec 3DGS × Alpamayo-R1</h4>
+              <span class="video-stage__meta" id="pol-vid-a-meta">Reasoning VLA · PDMS⋆ <strong>81.2 → 70.9 → 45.3%</strong> (↓ 36.0%)</span>
+            </div>
+            <div class="video-wrap">
+              <video id="pol-vid-a" class="video-nurec-aspect" controls loop muted playsinline preload="metadata" src="assets/videos/nurec/alpamayo-r1_4views_bev.mp4"></video>
+            </div>
+          </div>
+
+          <div class="video-stage" id="pol-card-b" style="display:none;">
+            <div class="video-stage__header">
+              <h4 class="video-stage__title" id="pol-vid-b-title">OmniDreams × Alpamayo-R1</h4>
+              <span class="video-stage__meta" id="pol-vid-b-meta">PDMS⋆ <strong>37.8%</strong></span>
+            </div>
+            <div class="video-wrap">
+              <video id="pol-vid-b" class="video-nurec-aspect" controls loop muted playsinline preload="metadata" src="assets/videos/omnidreams/alpamayo-r1_4views_bev.mp4"></video>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 2: Adversarial 3D Closed-Loop Encounters -->
+      <div class="studio-block">
+        <div class="studio-subheader">
+          <h3 data-i18n="cl_adv_h">Adversarial 3D Closed-Loop Encounters</h3>
+        </div>
+
+        <div class="case-grid" id="cl-adv-grid"></div>
+
+        <div class="sync-bar">
+          <button type="button" class="btn-small is-primary" id="cl-adv-play-btn">▶ Play</button>
+          <div class="sync-slider-wrap">
+            <input type="range" class="sync-slider" id="cl-adv-slider" min="0" max="8.2" step="0.05" value="0" aria-label="3D closed-loop timeline" />
+            <span class="sync-time" id="cl-adv-time">0.0s</span>
+          </div>
+          <div class="speed-group">
+            <button type="button" class="speed-btn" data-speed-group="cladv" data-rate="0.5">0.5×</button>
+            <button type="button" class="speed-btn is-active" data-speed-group="cladv" data-rate="1">1×</button>
+            <button type="button" class="speed-btn" data-speed-group="cladv" data-rate="1.5">1.5×</button>
+          </div>
+        </div>
+
+        <div class="video-stage">
+          <div class="video-stage__header">
+            <h4 class="video-stage__title" id="cl-adv-title">Highway lane cut-in</h4>
+            <span class="video-stage__meta">BEV + 4-Camera NuRec</span>
+          </div>
+          <div class="video-wrap video-wrap--light">
+            <video id="cl-adv-video" class="video-cl-aspect" controls loop muted playsinline preload="metadata" src="assets/videos/closed_loop/closed_loop_3bc08389.mp4"></video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Section 6 · Open-Source Ecosystem (Citation removed per request)
+       ====================================================================== -->
+  <section class="section section--alt" id="ecosystem">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:24px;">
+        <h2 class="section-title" data-i18n-html="h_eco">Open-source ecosystem.<span class="dim">Acknowledgements.</span></h2>
+      </div>
+
+      <div class="ecosystem-grid">
+        <a class="eco-pill" href="https://github.com/rainmaker22/SMART" target="_blank" rel="noopener">SMART ↗</a>
+        <a class="eco-pill" href="https://github.com/NVlabs/cat-k" target="_blank" rel="noopener">CAT-K ↗</a>
+        <a class="eco-pill" href="https://github.com/Thinklab-SJTU/TrajTok" target="_blank" rel="noopener">TrajTok ↗</a>
+        <a class="eco-pill" href="https://github.com/state-spaces/mamba" target="_blank" rel="noopener">Mamba ↗</a>
+        <a class="eco-pill" href="https://waymo.com/open/data/motion/" target="_blank" rel="noopener">WOMD ↗</a>
+        <a class="eco-pill" href="https://github.com/NVlabs/alpasim" target="_blank" rel="noopener">AlpaSim ↗</a>
+        <a class="eco-pill" href="https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles-NuRec" target="_blank" rel="noopener">NuRec ↗</a>
+        <a class="eco-pill" href="https://huggingface.co/nvidia/omni-dreams-models" target="_blank" rel="noopener">OmniDreams ↗</a>
+        <a class="eco-pill" href="https://github.com/NVlabs/alpamayo" target="_blank" rel="noopener">Alpamayo ↗</a>
+        <a class="eco-pill" href="https://github.com/QwenLM/Qwen-Drive-1.0" target="_blank" rel="noopener">Qwen-Drive ↗</a>
+        <a class="eco-pill" href="https://github.com/chenshi3/DriveWAM" target="_blank" rel="noopener">DriveWAM ↗</a>
+        <a class="eco-pill" href="https://github.com/H-EmbodVis/SimWAM" target="_blank" rel="noopener">SimWAM ↗</a>
+        <a class="eco-pill" href="https://github.com/valeoai/VideoActionModel" target="_blank" rel="noopener">VaVAM ↗</a>
+        <a class="eco-pill" href="https://huggingface.co/longpollehn/tfv6_navsim" target="_blank" rel="noopener">TransFuser ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Footer
+       ====================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <img id="footer-logo" class="footer__logo" src="assets/logo/vast_sim_logo.svg" alt="VAST-Sim" />
+          <p class="footer__desc" data-i18n="footer_desc">Prior-constrained adversarial traffic scenario generation for end-to-end autonomous driving testing.</p>
+          <div class="footer__badges">
+            <a class="btn-small" href="https://github.com/Nova-chen151/VAST-Sim" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="btn-small" href="https://github.com/Nova-chen151/VAST-Sim/blob/main/LICENSE" target="_blank" rel="noopener">Apache-2.0</a>
+          </div>
+        </div>
+
+        <div class="footer__col">
+          <h4 data-i18n="footer_sec">Sections</h4>
+          <ul class="footer__list">
+            <li><a href="#overview" data-i18n="nav_overview">Overview</a></li>
+            <li><a href="#method" data-i18n="nav_method">Method</a></li>
+            <li><a href="#benchmarks" data-i18n="nav_benchmarks">Benchmarks</a></li>
+            <li><a href="#scenarios" data-i18n="nav_scenarios">Scenarios</a></li>
+            <li><a href="#closed-loop" data-i18n="nav_closed_loop">3D Closed-Loop</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 data-i18n="footer_res">Resources</h4>
+          <ul class="footer__list">
+            <li><a href="https://github.com/Nova-chen151/VAST-Sim" target="_blank" rel="noopener">Codebase ↗</a></li>
+            <li><a href="https://github.com/Nova-chen151/VAST-Sim/blob/main/checkpoints/README.md" target="_blank" rel="noopener">Checkpoints ↗</a></li>
+            <li><a href="https://github.com/Nova-chen151/VAST-Sim/blob/main/docs/alpasim.md" target="_blank" rel="noopener">AlpaSim Guide ↗</a></li>
+            <li><a href="#top" data-i18n="back_top">Back to top ↑</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>VAST-Sim · From Realistic to Adversarial Traffic Simulation</span>
+        <div style="display:inline-flex;align-items:center;gap:8px;">
+          <span data-i18n="footer_logo_lbl">Logo:</span>
+          <button type="button" class="btn-small" style="height:28px;padding:0 10px;font-size:12px;" data-logo-style="glacial">Glacial Meteor</button>
+          <button type="button" class="btn-small" style="height:28px;padding:0 10px;font-size:12px;" data-logo-style="lidar">3D LiDAR</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="fab-top" id="fab-top" aria-label="Back to top">↑ Top</button>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-title">
+    <div class="lightbox__panel">
+      <div class="lightbox__bar">
+        <span class="lightbox__title" id="lightbox-title">Figure Preview</span>
+        <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Close preview">×</button>
+      </div>
+      <div class="lightbox__media" id="lightbox-media"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
