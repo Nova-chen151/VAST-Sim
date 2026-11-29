@@ -951,6 +951,17 @@ button, input, select {
   color: #ffffff;
 }
 
+.btn-icon {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+  display: block;
+}
+
+.sync-play-btn {
+  min-width: 88px;
+}
+
 .table-card {
   background: var(--surface);
   border: 1px solid var(--border);

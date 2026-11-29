@@ -280,6 +280,14 @@
     comparePolicyId: 'alpamayo-r1',
   };
 
+  const PLAY_ICON_SVG = '<svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 4.8a1.2 1.2 0 0 1 1.82-1.03l11.2 7.2a1.2 1.2 0 0 1 0 2.06l-11.2 7.2A1.2 1.2 0 0 1 6.5 19.2V4.8Z"/></svg>';
+  const PAUSE_ICON_SVG = '<svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5.5" y="4" width="4.5" height="16" rx="1.4"/><rect x="14" y="4" width="4.5" height="16" rx="1.4"/></svg>';
+
+  function setPlayButtonState(btn, isPlaying, label) {
+    if (!btn) return;
+    btn.innerHTML = `${isPlaying ? PAUSE_ICON_SVG : PLAY_ICON_SVG}<span>${label}</span>`;
+  }
+
   function onEl(id, ev, fn) {
     const el = document.getElementById(id);
     if (el) el.addEventListener(ev, fn);
@@ -351,12 +359,13 @@
     const themeLabel = document.getElementById('theme-label');
     if (themeLabel) themeLabel.textContent = state.theme === 'dark' ? dict.theme_light : dict.theme_dark;
     const playAllBtn = document.getElementById('nat-play-all');
-    if (playAllBtn) playAllBtn.textContent = state.natAllPlaying ? dict.pause_all : dict.play_all;
+    if (playAllBtn) setPlayButtonState(playAllBtn, state.natAllPlaying, state.natAllPlaying ? dict.pause_all : dict.play_all);
     const advAllBtn = document.getElementById('adv-view-all-btn');
     if (advAllBtn) advAllBtn.textContent = state.advViewAll ? dict.view_single_btn : dict.view_all_btn;
 
     renderBenchmarkTable();
     renderAdvCases();
+    if (advSync) advSync.refreshUI();
     renderClAdvCases();
     renderPolicyStudio();
   }
@@ -500,7 +509,12 @@
       const primary = vids[0];
       if (!primary) return;
       const anyPlaying = vids.some(v => !v.paused);
-      if (playBtn) playBtn.textContent = anyPlaying ? (state.lang === 'zh' ? '⏸ 暂停' : '⏸ Pause') : (state.lang === 'zh' ? '▶ 播放' : '▶ Play');
+      if (playBtn) {
+        const label = anyPlaying
+          ? (state.lang === 'zh' ? '暂停' : 'Pause')
+          : (state.lang === 'zh' ? '播放' : 'Play');
+        setPlayButtonState(playBtn, anyPlaying, label);
+      }
       if (!dragging && slider && primary.duration && isFinite(primary.duration)) {
         slider.max = primary.duration.toFixed(2);
         slider.value = primary.currentTime.toFixed(2);
@@ -593,6 +607,7 @@
     }
   }
 
+  let advSync = null;
   let clAdvSync = null;
   function renderClAdvCases() {
     const isZh = state.lang === 'zh';
@@ -713,7 +728,7 @@
         state.natAllPlaying = !state.natAllPlaying;
         if (state.natAllPlaying) visibleVids.forEach(v => { v.muted = true; v.play().catch(() => {}); });
         else videos.forEach(v => v.pause());
-        playAllBtn.textContent = state.natAllPlaying ? I18N[state.lang].pause_all : I18N[state.lang].play_all;
+        setPlayButtonState(playAllBtn, state.natAllPlaying, state.natAllPlaying ? I18N[state.lang].pause_all : I18N[state.lang].play_all);
         playAllBtn.classList.toggle('is-primary', state.natAllPlaying);
       });
     }
@@ -906,7 +921,7 @@
       renderAdvCases();
     });
 
-    const advSync = attachSyncBar({
+    advSync = attachSyncBar({
       playBtnId: 'adv-play-btn', sliderId: 'adv-slider', timeId: 'adv-time', speedGroup: 'adv',
       getVideos: () => [document.getElementById('adv-main-video')],
     });
