@@ -253,7 +253,7 @@
       h_eco: '开源生态。<span class="dim">项目致谢。</span>',
       footer_desc: '面向端到端自动驾驶测试的先验约束对抗交通场景生成框架。',
       footer_sec: '导航', footer_res: '资源', footer_logo_lbl: 'Logo：', back_top: '返回顶部 ↑',
-      footer_visitors: '访客数', footer_views: '总浏览量',
+      footer_visitors: '访客数', footer_views: '浏览量',
     },
   };
 
@@ -804,7 +804,7 @@
 
   function initVisitorCounter() {
     const uvEl = document.getElementById('busuanzi_value_site_uv');
-    const pvEl = document.getElementById('busuanzi_value_site_pv');
+    const pvEl = document.getElementById('busuanzi_value_page_pv');
     if (!uvEl || !pvEl) return;
 
     const formatNumeric = el => {
